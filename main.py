@@ -1,0 +1,21 @@
+from fastapi import FastAPI, HTTPException
+app = FastAPI()
+orders = [
+    {"id": 1, "customer_name": "Nguyễn Văn An", "total": 250000, "status": "pending"},
+    {"id": 2, "customer_name": "Trần Thị Bình", "total": 500000, "status": "paid"},
+    {"id": 3, "customer_name": "Lê Văn Cường", "total": 150000, "status": "cancelled"},
+    {"id": 4, "customer_name": "Phạm Thị Dung", "total": 320000, "status": "pending"}
+]
+@app.get("/orders/status/{status}")
+def get_orders_by_status(status: str):
+    wanted_orders = [order for order in orders if status.lower() in ord["status"]]
+    if wanted_orders is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Trạng thái không hợp lệ!"
+        )
+    return {
+        "status_code": 200,
+        "message": "Lấy đơn hàng thành công",
+        "data": wanted_orders
+    }
